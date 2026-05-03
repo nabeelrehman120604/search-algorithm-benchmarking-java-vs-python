@@ -1,0 +1,96 @@
+📑 Comprehensive Report on Linear Search Performance: Java vs Python
+1. Introduction
+
+Linear search is a straightforward search algorithm with O(n) time complexity. It sequentially checks each element until the target is found.
+
+This report evaluates linear search performance in Java and Python on datasets of increasing sizes (5,000 → 40,000 integers).
+
+2. Experimental Setup
+
+Languages: Java (JIT compiled) and Python (interpreted)
+
+Datasets:
+
+Unsorted integer arrays
+
+Sizes: 5,000, 10,000, 15,000, 20,000, 25,000, 30,000, 35,000, 40,000
+
+Target: Last element (dataset[size-1]) → worst-case scenario
+
+Measurement:
+
+Multiple iterations to reduce noise:
+
+Java: 100,000 iterations
+
+Python: 10,000–100,000 iterations depending on size
+
+High-resolution timers used: System.nanoTime() (Java) and time.perf_counter() (Python)
+
+3. Results
+3.1 Java Linear Search
+Level	Dataset Size	Avg Time per Search (ms)
+1	5,000	0.007387
+2	10,000	0.014836
+3	15,000	0.022180
+4	20,000	0.029654
+5	25,000	0.039595
+6	30,000	0.046089
+7	35,000	0.054585
+8	40,000	0.062778
+
+Observation:
+
+Time increases linearly with dataset size, confirming O(n) complexity.
+
+The increase between levels is roughly proportional to the number of elements added (~5,000 elements per level).
+
+3.2 Python Linear Search
+Level	Dataset Size	Avg Time per Search (ms)
+1	5,000	0.270491
+2	10,000	0.565209
+3	15,000	0.818377
+4	20,000	1.075892
+5	25,000	1.375556
+6	30,000	1.597479
+7	35,000	2.061335
+8	40,000	2.526917
+
+Observation:
+
+Similar linear growth pattern as Java.
+
+Absolute times are significantly higher (~40× slower than Java), due to Python’s interpreted nature and slower loop execution.
+
+4. Analysis
+4.1 Growth Trend
+
+Both Java and Python show linear scaling with dataset size, as expected for O(n) algorithms.
+
+Java times are consistently lower, benefiting from JIT compilation and low-level optimizations.
+
+4.2 Comparison
+
+Small datasets (5k–15k): Python is slower but still manageable.
+
+Large datasets (35k–40k): Python time exceeds 2 ms, while Java remains under 0.07 ms.
+
+Relative growth is linear in both languages, confirming the expected theoretical behavior.
+
+4.3 Insights
+
+Linear search is highly sensitive to dataset size.
+
+Java’s performance advantage makes it suitable for repeated operations on large datasets.
+
+Python is convenient for prototyping but slower for raw linear search on large arrays.
+
+5. Conclusion
+
+Linear search execution time increases linearly with dataset size in both Java and Python.
+
+Java significantly outperforms Python due to runtime optimizations.
+
+For large datasets, linear search becomes inefficient, highlighting the importance of binary search or other optimized search algorithms.
+
+This dataset benchmarking validates both O(n) theoretical behavior and practical performance differences between languages.
