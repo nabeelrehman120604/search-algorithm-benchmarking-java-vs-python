@@ -160,7 +160,7 @@ Some important observations from this study:
 1. Clone the repository:
 
    ```bash
-   git clone <your-repo-link>
+   git clone https://github.com/nabeelrehman120604/search-algorithm-benchmarking-java-vs-python
    ```
 
 2. Navigate to any algorithm directory
